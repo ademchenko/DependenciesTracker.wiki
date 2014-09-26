@@ -1,0 +1,3 @@
+## .NET INotifyPropertyChange objects dependent properties automatic calculation
+### WPF MVVM motivation example
+Lets start discussing the subject from a motivation example in the WPF MVVM field. WPF has a strong featured binding system. A developer can create xaml for a view, fill it with bindings to view model properties and than forget about that view. Most of the UI logic can be done over the view model and automatically transmitted onto the view through the binding mechanism. In such scenario the view model acts like a state of the view being its proxy for the UI logic layer.  
