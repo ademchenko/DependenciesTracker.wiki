@@ -31,5 +31,5 @@ To demonstrate this concept lets start with an easy view model. The view model p
                 OnPropertyChanged();
             }
         }
-}
+    }
 ```
