@@ -4,15 +4,12 @@ Lets start discussing the subject from a motivation example in the WPF MVVM fiel
 The usual way for a view model to notify an observer about some property change is to raise PropertyChanged event with the name of the changed property as a parameter. For that purpose a view model needs to implement [INotifyPropertyChanged](http://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged(v=vs.110).aspx) interface.
 To demonstrate this concept lets start with an easy view model. The view model presents some kind of Order and contains two properties Price and Quantity. Suppose that either of that properties need to support change with corresponding notification. So, the code would be:
 
-```
+```C#
     public class Order : INotifyPropertyChanged
     {
         private decimal _price;
         private int _quantity;
-        private decimal _cost;
-        private decimal _discountPercent;
-        private decimal _costWithDiscount;
-
+       
         public decimal Price
         {
             get { return _price; }
@@ -34,4 +31,5 @@ To demonstrate this concept lets start with an easy view model. The view model p
                 OnPropertyChanged();
             }
         }
+}
 ```
