@@ -2,7 +2,8 @@
 ### WPF MVVM motivation example
 Lets start discussing the subject from a motivation example in the WPF MVVM field. WPF has a strong featured binding system. A developer can create xaml for a view, fill it with bindings to view model properties and than forget about that view. Most of the UI logic can be done over the view model and automatically transmitted onto the view through the binding mechanism. In such scenario the view model acts like a state of the view being its proxy for the UI logic layer. So, when some property of the model is being changed the corresponding view property is changing en as well. It's achieved with the WPF binding system which observes a view model and view property changes and synchronizes  them with each other. 
 The usual way for a view model to notify an observer about some property change is to raise PropertyChanged event with the name of the changed property as a parameter. For that purpose a view model needs to implement [INotifyPropertyChanged](http://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged(v=vs.110).aspx) interface.
-To demonstrate this concept lets start with an easy view model. The view model presents some kind of Order and contains two properties Price and Quantity. Suppose that either of that properties need to support change with corresponding notification. So, the code would be:
+
+To demonstrate this concept lets start with an easy view model. The view model presents some kind of Order and contains two properties Price and Quantity. Suppose that either of that properties need to support change with notification. So, the code would be:
 
 ```C#
     public class Order : INotifyPropertyChanged
