@@ -58,3 +58,4 @@ So, up to this moment things are pretty easy and straightforward. But lets just 
 ```xaml
 <TextBlock Text="{Binding Cost, StringFormat='Cost: {0}'}" />
 ```
+Now, when somebody changes either of Price or Quantity we normally expect that the third textblock will be also filled with the new Cost value. Of course, it doesn't happen since there's no PropertyChanged notification raised about the Cost has been changed.
