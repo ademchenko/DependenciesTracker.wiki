@@ -59,3 +59,7 @@ So, up to this moment things are pretty easy and straightforward. But lets just 
 <TextBlock Text="{Binding Cost, StringFormat='Cost: {0}'}" />
 ```
 Now, when somebody changes either of Price or Quantity we normally expect that the third textblock will be also filled with the new Cost value. Of course, it doesn't happen since there's no PropertyChanged notification raised about the Cost has been changed.
+
+### Possible solutions
+The solutions seem to be pretty easy. We just need either raise Cost PropertyChanged event from both Price and Quantity or update the Cost 
+ 
