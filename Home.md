@@ -61,5 +61,49 @@ So, up to this moment things are pretty easy and straightforward. But lets just 
 Now, when somebody changes either of Price or Quantity we normally expect that the third textblock will be also filled with the new Cost value. Of course, it doesn't happen since there's no PropertyChanged notification raised about the Cost has been changed.
 
 ### Possible solutions
-The solutions seem to be pretty easy. We just need either raise Cost PropertyChanged event from both Price and Quantity or update the Cost 
+The solutions seem to be pretty easy. We just need either raise Cost PropertyChanged event from both Price and Quantity or update the Cost value from that places (and raise PropertyChanged from the Cost setter). You can see that approaches below in the figures:
+```C#
+//Raise Cost PropertyChanged from both Price and Quantity approach.
+ public class Order : INotifyPropertyChanged
+    {
+        private decimal _price;
+        private int _quantity;
+       
+        public decimal Price
+        {
+            get { return _price; }
+            set
+            {
+                if (value == _price) return;
+                _price = value;
+                OnPropertyChanged();
+                OnPropertyChanged("Cost");
+            }
+        }
+
+        public int Quantity
+        {
+            get { return _quantity; }
+            set
+            {
+                if (value == _quantity) return;
+                _quantity = value;
+                OnPropertyChanged();
+                OnPropertyChanged("Cost");
+            }
+        }
+        public int Cost
+        {
+            get { return _price * _quantity; }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            var handler = PropertyChanged;
+            if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
+        }
+    }
+```
  
