@@ -47,3 +47,14 @@ Lets also assume that we have an easy view that represents the order as two text
 <TextBlock Text="{Binding Price, StringFormat='Price: {0}'}" />
 <TextBlock Text="{Binding Quantity, StringFormat='Quantity: {0}'}" />
 ```
+When somebody changes the Price or Quantity property the corresponding textblock binding gets PropertyChanged notification and fills the Text property with a new value. This causes textblock to be rerendered to show that new value.
+So, up to this moment things are pretty easy and straightforward. But lets just complicate example a bit. Lets add new property Cost to the view model which depends on Price and Quantity as Cost = Price * Quantity.
+```C#
+        public int Cost
+        {
+            get { return _price * _quantity; }
+        }
+```
+```xaml
+<TextBlock Text="{Binding Cost, StringFormat='Cost: {0}'}" />
+```
