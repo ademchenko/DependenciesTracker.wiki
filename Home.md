@@ -33,7 +33,7 @@ To demonstrate this concept lets start with an easy view model. The view model p
             }
         }
 
-  public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler PropertyChanged;
 
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
@@ -41,4 +41,9 @@ To demonstrate this concept lets start with an easy view model. The view model p
             if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
         }
     }
+```
+Lets also assume that we have an easy view that represents the order as two textblocks. Their Text properties are bound to the Order and Price view model properties.
+```xaml
+<TextBlock Text="{Binding Price, StringFormat='Price: {0}'}" />
+<TextBlock Text="{Binding Quantity, StringFormat='Quantity: {0}'}" />
 ```
