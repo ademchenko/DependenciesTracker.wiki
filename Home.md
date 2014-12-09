@@ -156,3 +156,4 @@ The solutions seem to be pretty easy. We just need to either raise Cost Property
         }
     }
 ```
+Well, actually both approaches are not quite good from the architectural point of view. Because we inverse the true logical dependency of Cost from Price and Quantity making Quantity and Price responsible for updating the Cost. So, now Price and Cost should "think" about C 
