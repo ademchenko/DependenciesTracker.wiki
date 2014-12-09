@@ -138,7 +138,7 @@ The solutions seem to be pretty easy. We just need to either raise Cost Property
         }
         public int Cost
         {
-            get { return _price * _quantity; }
+            get { return _cost; }
             set
             {
                 if (value == _cost) return;
