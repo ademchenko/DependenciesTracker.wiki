@@ -58,12 +58,12 @@ So, up to this moment things are pretty easy and straightforward. But lets just 
 ```xaml
 <TextBlock Text="{Binding Cost, StringFormat='Cost: {0}'}" />
 ```
-Now, when somebody changes either of Price or Quantity we normally expect that the third textblock will be also filled with the new Cost value. Of course, it doesn't happen since there's no PropertyChanged notification raised about the Cost has been changed.
+Now, when somebody changes either of Price or Quantity we normally expect that the third textblock will be also updated with the new Cost value. Of course, it doesn't happen since there's no PropertyChanged notification raised about the Cost has been changed.
 
 ### Possible solutions
-The solutions seem to be pretty easy. We just need either raise Cost PropertyChanged event from both Price and Quantity or update the Cost value from that places (and raise PropertyChanged from the Cost setter). You can see that approaches below in the figures:
+The solutions seem to be pretty easy. We just need to either raise Cost PropertyChanged event from both Price and Quantity setters or update the Cost value from that places (and raise PropertyChanged from the Cost setter accordingly). You can see that approaches on the following figures:
 ```C#
-//Raise Cost PropertyChanged from both Price and Quantity approach.
+//Raise Cost PropertyChanged from both Price and Quantity.
  public class Order : INotifyPropertyChanged
     {
         private decimal _price;
@@ -106,4 +106,47 @@ The solutions seem to be pretty easy. We just need either raise Cost PropertyCha
         }
     }
 ```
- 
+ ```C#
+//Update Cost PropertyChanged from both Price and Quantity setters.
+ public class Order : INotifyPropertyChanged
+    {
+        private decimal _price;
+        private int _quantity;
+       
+        public decimal Price
+        {
+            get { return _price; }
+            set
+            {
+                if (value == _price) return;
+                _price = value;
+                OnPropertyChanged();
+                OnPropertyChanged("Cost");
+            }
+        }
+
+        public int Quantity
+        {
+            get { return _quantity; }
+            set
+            {
+                if (value == _quantity) return;
+                _quantity = value;
+                OnPropertyChanged();
+                OnPropertyChanged("Cost");
+            }
+        }
+        public int Cost
+        {
+            get { return _price * _quantity; }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            var handler = PropertyChanged;
+            if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
+        }
+    }
+```
