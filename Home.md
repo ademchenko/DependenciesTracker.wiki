@@ -156,4 +156,5 @@ The solutions seem to be pretty easy. We just need to either raise Cost Property
         }
     }
 ```
-Well, actually both approaches are not quite good from the architectural point of view. Because we inverse the true logical dependency of Cost from Price and Quantity making Quantity and Price responsible for updating the Cost. So, now Price and Cost should "think" about C 
+Well, actually both approaches are not quite good from the architectural point of view. We inverse the true logical dependency of Cost from Price and Quantity making Quantity and Price responsible for updating the Cost. This violates the SRP on a micro level since now previously independent and easily-implemented properties should be familiar with existing of other properties and their implementation to be able to update them correctly.
+Another disadvantage is the technical one
