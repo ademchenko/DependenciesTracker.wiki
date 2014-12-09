@@ -121,7 +121,7 @@ The solutions seem to be pretty easy. We just need to either raise Cost Property
                 if (value == _price) return;
                 _price = value;
                 OnPropertyChanged();
-                OnPropertyChanged("Cost");
+                Cost = _price * _quantity;
             }
         }
 
@@ -133,12 +133,18 @@ The solutions seem to be pretty easy. We just need to either raise Cost Property
                 if (value == _quantity) return;
                 _quantity = value;
                 OnPropertyChanged();
-                OnPropertyChanged("Cost");
+                Cost = _price * _quantity;
             }
         }
         public int Cost
         {
             get { return _price * _quantity; }
+            set
+            {
+                if (value == _cost) return;
+                _cost = value;
+                OnPropertyChanged();            
+            }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
