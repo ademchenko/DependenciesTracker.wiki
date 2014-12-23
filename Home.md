@@ -159,10 +159,15 @@ The solutions seem to be pretty easy. We just need to either raise Cost Property
 Well, actually both approaches are not quite good from the architectural point of view. We inverse the true logical dependency of Cost from Price and Quantity making Quantity and Price responsible for updating the Cost. This violates the SRP on a micro level since now previously independent and easily-implemented properties should be familiar with existence of other properties and their implementation to be able to update needed properties correctly.
 Another disadvantage is a technical one. There might be very complicated connections between properties like properties that are dependent on properties which are dependent themselves. Or when a property depends on some collection items properties like TotalQuantity = Orders.Sum(o => o.Quantity). Or when a property depends on inner object properties (i.e. on "property chain") like DiscountSum = Order.Sum * Order.Discount.Percent / 100.
 It's quite hard to manually support updating of such properties in this cases.
-For example, in the case when TotalQuantity depends on Orders collection items  developer needs to make a lot of routine actions:
+For example, in the case when TotalQuantity depends on Orders collection items  developer needs to make lots routine actions:
 * Subscribe to observable collection change events.
 * Subscribe to each element property change event to handle changing of quantity.
 * Maintain subscriptions: unsubscribe from item property change event when item is removed, subscribe to any newly  added item property change event.
 So, to simplify this work and to make dependencies declarative DependenciesTracker has been developed.
 
 ### DependenciesTracker.
+
+DependenciesTracking is a .NET library that implements dependencies tracking in a declarative manner. Lets see it in action.
+So, to get class dependencies worked we need to make the following things:
+1. Define dependency (usually for the whole domain) and add it to _dependencies map_.
+2. Start tracking the dependency for particular instance at appropriate time (usually in constructor).
