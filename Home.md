@@ -169,5 +169,7 @@ So, to simplify this work and to make dependencies declarative DependenciesTrack
 
 DependenciesTracking is a .NET library that implements dependencies tracking in a declarative manner. Lets see it in action.
 So, to get class dependencies worked we need to make the following things:
+
 1. Define dependency (usually for the whole domain) and add it to _dependencies map_.
+
 2. Start tracking the dependency for particular instance at appropriate time (usually in constructor).
