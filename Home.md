@@ -139,7 +139,7 @@ The solutions seem to be pretty easy. We just need to either raise Cost Property
         public int Cost
         {
             get { return _cost; }
-            set
+            private set
             {
                 if (value == _cost) return;
                 _cost = value;
