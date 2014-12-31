@@ -174,3 +174,66 @@ So, to get class dependencies worked we need to make the following things:
 1. Define dependency (usually for the whole domain) and add it to _dependencies map_.
 
 2. Start tracking the dependency for particular instance at appropriate time (usually in constructor).
+
+Lets rewrite our order class with the Dependencies Tracker Approach.
+ ```C#
+  public class Order : INotifyPropertyChanged
+    {
+        private decimal _price;
+        private int _quantity;
+        private decimal _cost;   
+
+        public decimal Price
+        {
+            get { return _price; }
+            set
+            {
+                if (value == _price) return;
+                _price = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public int Quantity
+        {
+            get { return _quantity; }
+            set
+            {
+                if (value == _quantity) return;
+                _quantity = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public decimal Cost
+        {
+            get { return _cost; }
+            set
+            {
+                if (value == _cost) return;
+                _cost = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private static readonly IDependenciesMap<Order> _dependenciesMap = new DependenciesMap<Order>();
+
+        static Order()
+        {
+            _dependenciesMap.AddDependency(o => o.Cost, o => o.Price * o.Quantity, o => o.Price, o => o.Quantity)
+                            .AddDependency(o => o.CostWithDiscount, o => o.Cost * (1 - o.DiscountPercent / 100), o => o.Cost, o => o.DiscountPercent);
+        }
+
+        public Order()
+        {
+            _dependenciesMap.StartTracking(this);
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        
+        protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            var handler = PropertyChanged;
+            if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
+        }
+ ```
