@@ -222,9 +222,7 @@ Lets rewrite our order class with the Dependencies Tracker Approach.
         static Order()
         {
             //Define dependency in a declaration manner
-            _dependenciesMap.AddDependency(o => o.Cost, o => o.Price * o.Quantity, o => o.Price, o => o.Quantity)
-                            .AddDependency(o => o.CostWithDiscount, o => o.Cost * (1 - o.DiscountPercent / 100), o => o.Cost, o => o.DiscountPercent);
-        }
+            _dependenciesMap.AddDependency(o => o.Cost, o => o.Price * o.Quantity, o => o.Price, o => o.Quantity)                }
 
         public Order()
         {
