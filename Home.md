@@ -240,7 +240,7 @@ Lets rewrite our order class with the Dependencies Tracker Approach.
  ```
 
 #### Property chain dependencies.
-Let's now complicate example. To see a chain dependency in action lets move Price and Quantity into kind of inner object OrderProperties. 
+Let's now complicate the example. To see a chain dependency in action lets move Price and Quantity into inner object OrderProperties. 
  ```C#
   public class OrderProperties : INotifyPropertyChanged
     {
@@ -275,10 +275,66 @@ Let's now complicate example. To see a chain dependency in action lets move Pric
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        protected virtual void OnPropertyChanged(string propertyName)
+        protected void OnPropertyChanged(string propertyName)
         {
             PropertyChangedEventHandler handler = PropertyChanged;
             if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
         }
     }
  ```
+Then we'll get finally the following implementation of Order class:
+ ```C#
+    public class Order : INotifyPropertyChanged
+    {
+        private OrderProperties _properties;
+        private int _cost;
+
+        public OrderProperties Properties
+        {
+            get { return _properties; }
+            set
+            {
+                if (_properties != value)
+                {
+                    _properties = value;
+                    OnPropertyChanged("Properties");
+                }
+            }
+        }
+
+        public int Cost
+        {
+            get { return _cost; }
+            private set
+            {
+                if (_cost != value)
+                {
+                    _cost = value;
+                    OnPropertyChanged("Cost");
+                }
+            }
+        }      
+        
+        private static readonly IDependenciesMap<Order> _map = new DependenciesMap<Order>();
+        private IDisposable _tracker;
+
+        static Order()
+        {
+            _map.AddDependency(o => o.Cost, o => o.Properties != null ? o.Properties.Price * o.Properties.Quantity : -1, o => o.Properties.Price, o => o.Properties.Quantity);
+        }
+
+        public Order()
+        {
+            _tracker = _map.StartTracking(this);
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        protected void OnPropertyChanged(string propertyName)
+        {
+            PropertyChangedEventHandler handler = PropertyChanged;
+            if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
+        }
+    }
+ ```
+Now the Cost will be automatically updated on _Properties_ instance change as well as on Price and Quantity of actual _Properties_ instance change.
