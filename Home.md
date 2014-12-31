@@ -282,7 +282,7 @@ Let's now complicate the example. To see a chain dependency in action lets move 
         }
     }
  ```
-Then we'll get finally the following implementation of Order class:
+Then we'll finally get the following implementation of Order class:
  ```C#
     public class Order : INotifyPropertyChanged
     {
