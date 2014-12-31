@@ -175,6 +175,7 @@ So, to get class dependencies worked we need to make the following things:
 
 2. Start tracking the dependency for particular instance at appropriate time (usually in constructor).
 
+#### Simple property dependencies
 Lets rewrite our order class with the Dependencies Tracker Approach.
  ```C#
   public class Order : INotifyPropertyChanged
@@ -220,12 +221,14 @@ Lets rewrite our order class with the Dependencies Tracker Approach.
 
         static Order()
         {
+            //Define dependency in a declaration manner
             _dependenciesMap.AddDependency(o => o.Cost, o => o.Price * o.Quantity, o => o.Price, o => o.Quantity)
                             .AddDependency(o => o.CostWithDiscount, o => o.Cost * (1 - o.DiscountPercent / 100), o => o.Cost, o => o.DiscountPercent);
         }
 
         public Order()
         {
+            //Start tracking dependency for the current instance
             _dependenciesMap.StartTracking(this);
         }
 
