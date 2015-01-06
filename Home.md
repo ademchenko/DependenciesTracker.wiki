@@ -255,9 +255,7 @@ So, the interface looks like:
 So, in our example we added _"Cost on Price and Quantity"_ dependency using the first version of overloaded _AddDependency_ method. It has the following parameters:
 
 1. dependentProperty - expression describing the dependent property (_o => o.Cost_).
-
 2. calculator - method that calculates the value of dependent property on a particular object (_o => o.Price * o.Quantity_).
-
 3. obligatoryDependencyPath and dependencyPaths - expressions that represent one or more paths the property depends on (_o => o.Price, o => o.Quantity_).
 
 We added _StartTracking_ call into the constructor - it means that when user instantiates an object, the tracking of dependent property value begins. This process has two stages:
