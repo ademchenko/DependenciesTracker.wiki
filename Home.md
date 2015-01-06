@@ -252,7 +252,7 @@ So, the interface looks like:
         IDisposable StartTracking(T trackedObject);
     }
 ```
-So, in our example we added _Cost on Price and Quantity_ dependency using first overload of _AddDependency_ method. It has the following parameters:
+So, in our example we added _"Cost on Price and Quantity"_ dependency using the first version of overloaded _AddDependency_ method. It has the following parameters:
 
 1. dependentProperty - expression describing the dependent property (_o => o.Cost_).
 
@@ -263,7 +263,9 @@ So, in our example we added _Cost on Price and Quantity_ dependency using first 
 We added _StartTracking_ call into the constructor - it means that when user instantiates an object, the tracking of dependent property value begins. This process has two stages:
 
 1. Subscribing to all paths defined in map is happening.
-2. Initial value of dependent property is being calculated and set. The method returns IDisposable that can be used later to stop the tracking.
+2. Initial value of dependent property is being calculated and set. 
+
+The method returns IDisposable that can be used later to stop the tracking.
 
 #### Property chain dependencies.
 Let's now complicate the example. To see a chain dependency in action lets move Price and Quantity into inner object OrderProperties. 
