@@ -240,7 +240,7 @@ Lets rewrite our order class with the Dependencies Tracker Approach.
  ```
 
 As you can see in the example above we're using the IDependenciesMap<T> interface to define and start tracking dependency. Lets discuss it in details.
-So, the interface looks like:
+The interface looks like:
  
 ```C#
    public interface IDependenciesMap<T>
@@ -252,16 +252,16 @@ So, the interface looks like:
         IDisposable StartTracking(T trackedObject);
     }
 ```
-So, in our example we added _"Cost on Price and Quantity"_ dependency using the first version of overloaded _AddDependency_ method. It has the following parameters:
+As you can see in our example we added _"Cost on Price and Quantity"_ dependency using the first version of overloaded _AddDependency_ method. It has the following parameters:
 
 1. dependentProperty - expression describing the dependent property (_o => o.Cost_).
 2. calculator - method that calculates the value of dependent property on a particular object (_o => o.Price * o.Quantity_).
 3. obligatoryDependencyPath and dependencyPaths - expressions that represent one or more paths the property depends on (_o => o.Price, o => o.Quantity_).
 
-We added _StartTracking_ call into the constructor - it means that when user instantiates an object, the tracking of dependent property value begins. This process has two stages:
+As a second step we added _StartTracking_ call into the constructor - it means that when user instantiates an object, the tracking of dependent property value starts. Internally tracker is doing the following things at that moment:
 
-1. Subscribing to all paths defined in map is happening.
-2. Initial value of dependent property is being calculated and set. 
+1. Subscribing to all paths defined in map.
+2. Calculating and setting initial value of dependent property. 
 
 The method returns IDisposable that can be used later to stop the tracking.
 
