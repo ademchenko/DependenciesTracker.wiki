@@ -341,7 +341,7 @@ Then we'll finally get the following implementation of Order class:
             }
         }      
         
-        private static readonly IDependenciesMap<Order> _map = new DependenciesMap<Order>();
+        *private static readonly IDependenciesMap<Order> _map = new DependenciesMap<Order>();*
         private IDisposable _tracker;
 
         static Order()
