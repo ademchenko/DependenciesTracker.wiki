@@ -366,4 +366,51 @@ Then we'll finally get the following implementation of Order class:
 Now the Cost will be automatically updated on _Properties_ instance change as well as on Price and Quantity of actual _Properties_ instance change.
 
 #### Collection item dependencies.
-It seems that the most difficult dependency for manual support is _collection item dependency_. It's when a property in your view model depedends on some collection item properties like when TotalQuantity is Orders.Sum(o => o.Quantity). Correctly support that dependency manually a programmer need to make a lot of effort - 
+It seems that the most difficult dependency for manual support is _collection item dependency_. It's when a property in your view model depends on some collection item properties like when TotalQuantity = Orders.Sum(o => o.Quantity). Manually supporting this dependency is an effortful task. Any of collection changes (inserting, removing, replacing of elements) should be observed and properly processed as well as change of Quantity value of any element in the collection.
+Fortunately, Dependencies Tracker supports such kind of dependency. Lets review the following example:
+```C#
+ public class Invoice : INotifyPropertyChanged
+    {
+        private readonly ObservableCollection<Order> _orders = new ObservableCollection<Order>();
+        private decimal _totalCost;
+
+        public ObservableCollection<Order> Orders
+        {
+            get { return _orders; }
+        }
+
+        public decimal TotalCost
+        {
+            get { return _totalCost; }
+            set
+            {
+                if (value == _totalCost) return;
+                _totalCost = value;
+                OnPropertyChanged();
+            }
+        }
+                
+        private static readonly IDependenciesMap<Invoice> _dependenciesMap = new DependenciesMap<Invoice>();
+
+        static Invoice()
+        {
+            _dependenciesMap.AddDependency(i => i.TotalCost, i => i.Orders.Sum(o => o.Price * o.Quantity), 
+                                           i => i.Orders.EachElement().Price, i => i.Orders.EachElement().Quantity);
+        }
+
+        public Invoice()
+        {
+            _dependenciesMap.StartTracking(this);
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        
+        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            PropertyChangedEventHandler handler = PropertyChanged;
+            if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
+        }
+    }
+```
+As you can see the approach of adding collection item dependency is the same. You just need to set up the dependent property, its calculator, paths it depends on and start tracking it in view model constructor.
+Only one new construction is added to support path defining syntax - EachElement method. This method is defined in CollectionExtensions class which is located in DependenciesTracking namespace. It is created to support transition from collection to collection item on writing dependency path. In our example dependency path _*i => i.Orders.EachElement().Price*_ means that our property value depends on prices of orders that are in Orders collection.
