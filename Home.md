@@ -424,3 +424,4 @@ Only one new construction is added to support path defining syntax - EachElement
     }
   }
 ```
+#### Performance
