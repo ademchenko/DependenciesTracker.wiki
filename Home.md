@@ -4,7 +4,7 @@ Lets start discussing the subject from a motivation example in the WPF MVVM fiel
 WPF has a strong featured binding system. Developer can create xaml for a view, fill it with bindings to view model properties and than forget about that view. Most of the UI logic can be done over the view model and automatically transmitted onto the view through the binding mechanism. In such scenario the view model acts like a state of the view being its proxy for the UI logic layer. So, when some property of the model is being changed the corresponding view property is changing as well. It's achieved with the WPF binding system which observes a view model and view property changes and synchronizes them with each other. 
 The usual way for view model to notify an observer (binding in our case) that some property is changed is to raise PropertyChanged event putting the name of the changed property as event arg parameter. That event is a part of  [INotifyPropertyChanged](http://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged(v=vs.110).aspx) interface therefore view model needs to implement it.
 
-Lets see this concept in action. We'll start with an easy view model. Lets define a view model that presents some kind of Order and contains two properties Price and Quantity. Suppose that both properties need to support change notifications. So, the code would be:
+Lets see this concept in action. We'll start with an easy view model. Lets define view model that presents some kind of Order and contains two properties Price and Quantity. Suppose that both properties need to support change notifications. So, the code would be:
 
 ```C#
     public class Order : INotifyPropertyChanged
@@ -48,8 +48,9 @@ Lets also assume that we have a view that represents the order as two text block
 <TextBlock Text="{Binding Price, StringFormat='Price: {0}'}" />
 <TextBlock Text="{Binding Quantity, StringFormat='Quantity: {0}'}" />
 ```
-When somebody changes the Price or Quantity property the corresponding textblock binding gets PropertyChanged notification and fills the Text property with a new value. This causes textblock to be rerendered to show that new value.
-So, up to this moment things are pretty easy and straightforward. But lets just complicate example a bit. Lets add new property Cost to the view model which depends on Price and Quantity as Cost = Price * Quantity.
+At the moment of Price or Quantity changing the corresponding text block binding gets PropertyChanged notification and fills the Text property with a new value. So, things are pretty easy and straightforward. 
+
+But lets just complicate example a bit. Lets add a new property Cost to the view model which depends on Price and Quantity as Cost = Price * Quantity.
 ```C#
         public int Cost
         {
@@ -59,7 +60,8 @@ So, up to this moment things are pretty easy and straightforward. But lets just 
 ```xaml
 <TextBlock Text="{Binding Cost, StringFormat='Cost: {0}'}" />
 ```
-Now, when somebody changes either of Price or Quantity we normally expect that the third textblock will be also updated with the new Cost value. Of course, it doesn't happen since there's no PropertyChanged notification raised about the Cost has been changed.
+Now, any WPF newbie would probably expect that the third text block would be updated with the former ones.
+Of course, it doesn't happen since there's no Cost PropertyChanged notification raised (it's clear from that property code).
 
 ### Possible solutions
 The solutions seem to be pretty easy. We just need to either raise Cost PropertyChanged event from both Price and Quantity setters or update the Cost value from that places (and raise PropertyChanged from the Cost setter accordingly). You can see that approaches on the following figures:
