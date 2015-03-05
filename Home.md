@@ -50,13 +50,14 @@ Lets also assume that we have a view that represents the order as two text block
 ```
 At the moment of Price or Quantity changing the corresponding text block binding gets PropertyChanged notification and fills the Text property with a new value. So, things are pretty easy and straightforward. 
 
-But lets just complicate example a bit. Lets add a new property Cost to the view model which depends on Price and Quantity as Cost = Price * Quantity.
+But lets just complicate example a bit. Lets add a new property Cost to the view model which depends on Price and Quantity as Cost = Price * Quantity
 ```C#
         public int Cost
         {
             get { return _price * _quantity; }
         }
 ```
+and new text block accordingly:
 ```xaml
 <TextBlock Text="{Binding Cost, StringFormat='Cost: {0}'}" />
 ```
@@ -64,7 +65,7 @@ Now, any WPF newbie would probably expect that the third text block would be upd
 Of course, it doesn't happen since there's no Cost PropertyChanged notification raised (it's clear from that property code).
 
 ### Possible solutions
-The solutions seem to be pretty easy. We just need to either raise Cost PropertyChanged event from both Price and Quantity setters or update the Cost value from that places (and raise PropertyChanged from the Cost setter accordingly). You can see that approaches on the following figures:
+The solution seems to be pretty easy. We just need to either raise Cost PropertyChanged event from both Price and Quantity setters or update the Cost value from that places (and raise PropertyChanged from the Cost setter accordingly). You can see that approaches on the following figures:
 ```C#
 //Raise Cost PropertyChanged from both Price and Quantity.
  public class Order : INotifyPropertyChanged
@@ -159,10 +160,11 @@ The solutions seem to be pretty easy. We just need to either raise Cost Property
         }
     }
 ```
-Well, actually both approaches are not quite good from the architectural point of view. We inverse the true logical dependency of Cost from Price and Quantity making Quantity and Price responsible for updating the Cost. This violates the SRP on a micro level since now previously independent and easily-implemented properties should be familiar with existence of other properties and their implementation to be able to update needed properties correctly.
-Another disadvantage is a technical one. There might be very complicated connections between properties like properties that are dependent on properties which are dependent themselves. Or when a property depends on some collection items properties like TotalQuantity = Orders.Sum(o => o.Quantity). Or when a property depends on inner object properties (i.e. on "property chain") like DiscountSum = Order.Sum * Order.Discount.Percent / 100.
+Well, actually both approaches are not quite good from the architectural point of view. We inverse the true logical dependency of Cost from Price and Quantity making Quantity and Price responsible for updating the Cost. This violates the SRP on a micro level since now previously independent and easy to implement properties should be familiar with existence of other properties and their implementation to be able to update them correctly.
+
+Another disadvantage is the technical one. There might be very complicated connections between properties like properties that are dependent on properties which are dependent themselves. Or when a property depends on some collection items properties like TotalQuantity = Orders.Sum(o => o.Quantity). Or when a property depends on inner object properties (i.e. on "property chain") like DiscountSum = Order.Sum * Order.Discount.Percent / 100.
 It's quite hard to manually support updating of such properties in this cases.
-For example, in the case when TotalQuantity depends on Orders collection items  developer needs to make lots routine actions:
+For instance, in the case when TotalQuantity depends on Orders collection items developer needs to make lots of routine actions:
 * Subscribe to observable collection change events.
 * Subscribe to each element property change event to handle changing of quantity.
 * Maintain subscriptions: unsubscribe from item property change event when item is removed, subscribe to any newly  added item property change event.
@@ -171,15 +173,17 @@ So, to simplify this work and to make dependencies declarative DependenciesTrack
 
 ### DependenciesTracker.
 
-DependenciesTracking is a .NET library that implements dependencies tracking in a declarative manner. Lets see it in action.
-So, to get class dependencies worked we need to make the following things:
+DependenciesTracking is a .NET library that implements dependencies tracking and provides declarative way of setting up dependencies. It's a pretty lightweight library which doesn't introduce any kind of property wrappers (like ObservableProperty<TProperty>, Independent<TProperty> and so on) that view model developer needs to create to get the tracking worked.
+
+Lets see it in action.
+To start tracking dependencies we need to make the only two things:
 
 1. Define dependency (usually for the whole domain) and add it to _dependencies map_.
 
 2. Start tracking the dependency for particular instance at appropriate time (usually in constructor).
 
 #### Simple property dependencies
-Lets rewrite our order class with the Dependencies Tracker Approach.
+Lets rewrite our Order class with the new approach.
  ```C#
   public class Order : INotifyPropertyChanged
     {
@@ -224,8 +228,8 @@ Lets rewrite our order class with the Dependencies Tracker Approach.
 
         static Order()
         {
-            //Define dependency in a declaration manner
-            _dependenciesMap.AddDependency(o => o.Cost, o => o.Price * o.Quantity, o => o.Price, o => o.Quantity)                }
+            //Define dependency in a declarative manner
+            _dependenciesMap.AddDependency(o => o.Cost, o => o.Price * o.Quantity, o => o.Price, o => o.Quantity)                    }
 
         public Order()
         {
@@ -255,13 +259,13 @@ The interface looks like:
         IDisposable StartTracking(T trackedObject);
     }
 ```
-As you can see in our example we added _"Cost on Price and Quantity"_ dependency using the first version of overloaded _AddDependency_ method. It has the following parameters:
+In our example we added _"Cost on Price and Quantity"_ dependency using the first version of overloaded _AddDependency_ method. It has the following parameters:
 
 1. dependentProperty - expression describing the dependent property (_o => o.Cost_).
 2. calculator - method that calculates the value of dependent property on a particular object (_o => o.Price * o.Quantity_).
 3. obligatoryDependencyPath and dependencyPaths - expressions that represent one or more paths the property depends on (_o => o.Price, o => o.Quantity_).
 
-As a second step we added _StartTracking_ call into the constructor - it means that when user instantiates an object, the tracking of dependent property value starts. Internally tracker is doing the following things at that moment:
+In second step we added _StartTracking_ call into the constructor - it means that the tracking of dependent property value starts at the moment of creating a view model instance. Internally tracker is doing the following things on StartTracking:
 
 1. Subscribing to all paths defined in map.
 2. Calculating and setting initial value of dependent property. 
@@ -269,7 +273,7 @@ As a second step we added _StartTracking_ call into the constructor - it means t
 The method returns IDisposable that can be used later to stop the tracking.
 
 #### Property chain dependencies.
-Let's now complicate the example. To see a chain dependency in action lets move Price and Quantity into inner object OrderProperties. 
+Lets now complicate the example to be able to see a chain dependency in action. Lets move Price and Quantity into the inner object called OrderProperties.
  ```C#
   public class OrderProperties : INotifyPropertyChanged
     {
