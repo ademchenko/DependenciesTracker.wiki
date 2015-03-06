@@ -174,7 +174,7 @@ So, to simplify this work and to make dependencies declarative DependenciesTrack
 
 ### DependenciesTracker.
 
-DependenciesTracking is a .NET library that implements dependencies tracking and provides declarative way of setting up dependencies. It's a pretty lightweight library which doesn't introduce any kind of property wrappers (like ObservableProperty<TProperty>, Independent<TProperty> and so on) that view model developer needs to create to get the tracking worked.
+DependenciesTracking is a .NET library that implements dependencies tracking and provides declarative way of setting up dependencies. It's a pretty lightweight library which doesn't introduce any kind of property wrappers (like ObservableProperty&lt;TProperty&rt;, Independent<TProperty> and so on) that view model developer needs to create to get the tracking worked.
 
 Lets see it in action.
 To start tracking dependencies we need to make the only two things:
