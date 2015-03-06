@@ -164,7 +164,8 @@ Well, actually both approaches are not quite good from the architectural point o
 
 Another disadvantage is the technical one. There might be very complicated connections between properties like properties that are dependent on properties which are dependent themselves. Or when a property depends on some collection items properties like TotalQuantity = Orders.Sum(o => o.Quantity). Or when a property depends on inner object properties (i.e. on "property chain") like DiscountSum = Order.Sum * Order.Discount.Percent / 100.
 It's quite hard to manually support updating of such properties in this cases.
-For instance, in the case when TotalQuantity depends on Orders collection items developer needs to make lots of routine actions:
+
+For instance, in the case when TotalQuantity depends on Orders collection items developer needs to make a lot of routine actions:
 * Subscribe to observable collection change events.
 * Subscribe to each element property change event to handle changing of quantity.
 * Maintain subscriptions: unsubscribe from item property change event when item is removed, subscribe to any newly  added item property change event.
