@@ -160,7 +160,7 @@ The solution seems to be pretty easy. We just need to either raise Cost Property
         }
     }
 ```
-Well, actually both approaches are not quite good from the architectural point of view. We inverse the true logical dependency of Cost from Price and Quantity making Quantity and Price responsible for updating the Cost. This violates the SRP on a micro level since now previously independent and easy to implement properties should be familiar with existence of other properties and their implementation to be able to update them correctly.
+Well, actually both approaches are not quite good from the architectural point of view. We inverse the true logical dependency of Cost from Price and Quantity making Quantity and Price responsible for updating the Cost. This violates the SRP on a micro level since now previously independent and easy to implement properties should be familiar with the existence of other properties and their implementation to be able to update them correctly.
 
 Another disadvantage is the technical one. There might be very complicated connections between properties like properties that are dependent on properties which are dependent themselves. Or when a property depends on some collection items properties like TotalQuantity = Orders.Sum(o => o.Quantity). Or when a property depends on inner object properties (i.e. on "property chain") like DiscountSum = Order.Sum * Order.Discount.Percent / 100.
 It's quite hard to manually support updating of such properties in this cases.
