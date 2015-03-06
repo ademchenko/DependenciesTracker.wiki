@@ -111,7 +111,7 @@ The solution seems to be pretty easy. We just need to either raise Cost Property
     }
 ```
  ```C#
-//Update Cost PropertyChanged from both Price and Quantity setters.
+//Update Cost from both Price and Quantity setters.
  public class Order : INotifyPropertyChanged
     {
         private decimal _price;
