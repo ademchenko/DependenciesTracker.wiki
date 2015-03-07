@@ -67,7 +67,7 @@ Of course, it doesn't happen since there's no Cost PropertyChanged notification 
 ### Possible solutions
 The solution seems to be pretty easy. We just need to either raise Cost PropertyChanged event from both Price and Quantity setters or update the Cost value from that places (and raise PropertyChanged from the Cost setter accordingly). You can see that approaches on the following figures:
 ```C#
-//Raise Cost PropertyChanged from both Price and Quantity.
+//Raise Cost PropertyChanged from both Price and Quantity setters.
  public class Order : INotifyPropertyChanged
     {
         private decimal _price;
