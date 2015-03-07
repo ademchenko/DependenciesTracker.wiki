@@ -168,7 +168,7 @@ It's quite hard to manually support updating of such properties in this cases.
 For instance, in the case when TotalQuantity depends on Orders collection items developer needs to make a lot of routine actions:
 * Subscribe to observable collection change events.
 * Subscribe to each element property change event to handle changing of individual item quantity.
-* Maintain subscriptions: unsubscribe from item property change event when item is removed and subscribe to any newly added item property change event.
+* Maintain subscriptions: unsubscribe from item property change event when item has been removed and subscribe to any newly added item property change event.
 
 So, to simplify this work and to make dependencies declarative DependenciesTracker has been developed.
 
