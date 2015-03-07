@@ -174,14 +174,14 @@ So, to simplify this work and to make dependencies declarative DependenciesTrack
 
 ### DependenciesTracker.
 
-DependenciesTracking is a .NET library that implements dependencies tracking and provides declarative way of setting up dependencies. It's a pretty lightweight library which doesn't introduce any kind of property wrappers (like ObservableProperty&lt;TProperty&gt;, Independent&lt;TProperty&gt; and so on) that view model developer needs to create to get the tracking worked.
+DependenciesTracking is a .NET library that implements the tracking of dependent property values (i.e. updating them at the moment of changing the properties they depend on) and provides declarative way of setting up dependencies. It's a pretty lightweight library. Neither should developer create any kind of property wrappers (ObservableProperty&lt;TProperty&gt;, Independent&lt;TProperty&gt; and so on) nor should he derive his view model from any special base class to get the tracking worked.
 
 Lets see it in action.
-To start tracking dependencies we need to make the only two things:
+We just need to make the only two easy things to start tracking view model dependent properties.
 
-1. Define dependency (usually for the whole domain) and add it to _dependencies map_.
+1. Define class dependencies.
 
-2. Start tracking the dependency for particular instance at appropriate time (usually in constructor).
+2. Start tracking dependencies for particular instance at appropriate time (usually in constructor).
 
 #### Simple property dependencies
 Lets rewrite our Order class with the new approach.
