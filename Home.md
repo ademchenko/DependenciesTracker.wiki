@@ -184,7 +184,7 @@ We just need to make the only two easy things to start tracking view model depen
 2. Start tracking dependencies for particular instance at appropriate time (usually in constructor).
 
 #### Simple property dependencies
-Lets rewrite our Order class with the new approach.
+Lets rewrite our Order class with the dependencies tracker.
  ```C#
   public class Order : INotifyPropertyChanged
     {
@@ -217,7 +217,7 @@ Lets rewrite our Order class with the new approach.
         public decimal Cost
         {
             get { return _cost; }
-            set
+            private set
             {
                 if (value == _cost) return;
                 _cost = value;
@@ -225,6 +225,7 @@ Lets rewrite our Order class with the new approach.
             }
         }
 
+//Define static "dependencies map" which stores class dependencies
         private static readonly IDependenciesMap<Order> _dependenciesMap = new DependenciesMap<Order>();
 
         static Order()
@@ -247,7 +248,7 @@ Lets rewrite our Order class with the new approach.
         }
  ```
 
-As you can see in the example above we're using the IDependenciesMap<T> interface to define and start tracking dependency. Lets discuss it in details.
+As you can see in the example above we're using the IDependenciesMap<T> interface to define and start tracking dependencies. Lets discuss it in details.
 The interface looks like:
  
 ```C#
