@@ -57,7 +57,7 @@ But lets just complicate the example a bit. Lets add a new property Cost to the 
             get { return _price * _quantity; }
         }
 ```
-and new text block accordingly:
+and new text block:
 ```xaml
 <TextBlock Text="{Binding Cost, StringFormat='Cost: {0}'}" />
 ```
