@@ -48,7 +48,7 @@ Lets also assume that we have a view that represents the order as two text block
 <TextBlock Text="{Binding Price, StringFormat='Price: {0}'}" />
 <TextBlock Text="{Binding Quantity, StringFormat='Quantity: {0}'}" />
 ```
-At the moment of Price or Quantity changing the corresponding text block binding gets PropertyChanged notification and fills the Text property with a new value. So, things are pretty easy and straightforward. 
+At the moment of Price or Quantity changing the corresponding text block binding gets PropertyChanged notification and fills the Text property with a new value. So, up to now things are pretty easy and straightforward. 
 
 But lets just complicate the example a bit. Lets add a new property Cost to the view model which depends on Price and Quantity as Cost = Price * Quantity
 ```C#
