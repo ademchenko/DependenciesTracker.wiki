@@ -62,7 +62,7 @@ and new text block:
 <TextBlock Text="{Binding Cost, StringFormat='Cost: {0}'}" />
 ```
 Now, any WPF newbie would probably expect that the third text block would be updated with the former ones.
-Of course, it doesn't happen since there's no Cost PropertyChanged notification raised (it's clear from the property code).
+Of course, it doesn't happen since there's no Cost PropertyChanged notification raised.
 
 ### Possible solutions
 The solution seems to be pretty easy. We just need to either raise Cost PropertyChanged event from both Price and Quantity setters or update the Cost value from that places (and raise PropertyChanged from the Cost setter accordingly). You can see that approaches on the following figures:
