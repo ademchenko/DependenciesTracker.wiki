@@ -43,7 +43,7 @@ Lets see this concept in action. We'll start with an easy view model. Lets defin
         }
     }
 ```
-Lets also assume that we have a view that represents the order as two text blocks. Their Text properties are bound to the Price and Quantity.
+Lets also assume that we have a view that represents the order as two text blocks. Their Text properties are bound to the Price and Quantity respectively.
 ```xaml
 <TextBlock Text="{Binding Price, StringFormat='Price: {0}'}" />
 <TextBlock Text="{Binding Quantity, StringFormat='Quantity: {0}'}" />
