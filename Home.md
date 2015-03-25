@@ -166,11 +166,11 @@ Another disadvantage is the technical one. There might be very complicated conne
 It's quite hard to manually support updating of such properties in this cases.
 
 For instance, in the case when TotalQuantity depends on Orders collection items developer needs to make a lot of routine actions:
-* Subscribe to observable collection change events.
-* Subscribe to each element property change event to handle changing of individual item quantity.
-* Maintain subscriptions: unsubscribe from item property change event when item has been removed and subscribe to any newly added item property change event.
+* Subscribe to observable collection change events (from [INotifyCollectionChanged](https://msdn.microsoft.com/en-us/library/system.collections.specialized.inotifycollectionchanged(v=vs.110).aspx) interface).
+* Subscribe to  property change event of each collection element to handle changing of individual item quantity.
+* Maintain subscriptions: unsubscribe from item property change event when it has been removed from a collection and subscribe to any newly added item.
 
-So, to simplify this work and to make dependencies declarative DependenciesTracker has been developed.
+So, to simplify this work and to make dependencies declarative DependenciesTracker can be used.
 
 ### DependenciesTracker.
 
