@@ -270,7 +270,7 @@ In our example we've added _"Cost on Price and Quantity"_ dependency using the f
 2. calculator - a method that calculates the value of dependent property on a view model instance (_o => o.Price * o.Quantity_).
 3. obligatoryDependencyPath and dependencyPaths - expressions that represent one or more paths on which the property depends on (_o => o.Price, o => o.Quantity_).
 
-In the second step we've added _StartTracking_ call into the view model constructor - it means that the tracking of _Cost_ will start at the moment of creating an instance. 
+In the second step we've added _StartTracking_ call into the constructor - it means that the tracking of _Cost_ will start at the moment of creating a view model instance. 
 
 Internally tracker is doing the following things on StartTracking:
 
