@@ -170,16 +170,16 @@ For instance, in the case when TotalQuantity depends on Orders collection items 
 * Subscribe to  property change event of each collection element to handle changing of individual item quantity.
 * Maintain subscriptions: unsubscribe from item property change event when it has been removed from a collection and subscribe to any newly added item.
 
-So, to simplify this work and to make dependencies declarative DependenciesTracker can be used.
+So, to simplify this work and to make dependencies declarative _DependenciesTracker_ can be used.
 
 ### DependenciesTracker.
 
 DependenciesTracking is a .NET library that implements the tracking of dependent property values (i.e. updating them at the moment of changing the properties they depend on) and provides declarative way of setting up dependencies. It's a pretty lightweight library.
 None of the creating any kind of property wrappers (ObservableProperty&lt;TProperty&gt;, Independent&lt;TProperty&gt; and so on), deriving view model from any special base class, marking properties with any special attribute should be done by a developer to get the tracking worked. Also the implementation isn't based on any kind of post build assembly rewriting.
 
-Lets see DependenciesTracker it in action.
+Lets see _DependenciesTracker_ it in action.
 
-We just need to make the only two easy things to start tracking view model dependent properties.
+We just need to make two easy things to start tracking of view model dependent properties.
 
 1. Define class dependencies.
 
