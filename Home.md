@@ -264,20 +264,20 @@ The interface looks like:
         IDisposable StartTracking(T trackedObject);
     }
 ```
-In our example we added _"Cost on Price and Quantity"_ dependency using the first version of overloaded _AddDependency_ method. It has the following parameters:
+In our example we've added _"Cost on Price and Quantity"_ dependency using the first version of overloaded _AddDependency_ method. It has the following parameters:
 
-1. dependentProperty - expression describing the dependent property (_o => o.Cost_).
-2. calculator - method that calculates the value of dependent property on a particular object (_o => o.Price * o.Quantity_).
-3. obligatoryDependencyPath and dependencyPaths - expressions that represent one or more paths the property depends on (_o => o.Price, o => o.Quantity_).
+1. dependentProperty - expression which describes the dependent property (_o => o.Cost_).
+2. calculator - a method that calculates the value of dependent property on a view model instance (_o => o.Price * o.Quantity_).
+3. obligatoryDependencyPath and dependencyPaths - expressions that represent one or more paths on which the property depends on (_o => o.Price, o => o.Quantity_).
 
-In the second step we added _StartTracking_ call into the constructor - it means that the tracking of dependent property value will start at the moment of creating a view model instance. 
+In the second step we've added _StartTracking_ call into the view model constructor - it means that the tracking of _Cost_ will start at the moment of creating an instance. 
 
 Internally tracker is doing the following things on StartTracking:
 
 1. Subscribing to all paths defined in map.
-2. Calculating and setting initial value of dependent property. 
+2. Calculating and setting initial value of dependent properties. 
 
-The method returns IDisposable that can be used later to stop the tracking.
+The method returns [IDisposable](https://msdn.microsoft.com/en-us/library/system.idisposable)that can be used later to stop the tracking.
 
 #### Property chain dependencies.
 Lets now complicate the example to be able to see a chain dependency in action. Lets move Price and Quantity into the inner object called OrderProperties.
