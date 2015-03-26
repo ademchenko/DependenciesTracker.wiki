@@ -236,6 +236,8 @@ Lets rewrite our Order class with DependenciesTracker.
             _dependenciesMap.AddDependency(o => o.Cost, o => o.Price * o.Quantity, o => o.Price, o => o.Quantity)
         }
 
+        private IDisposable _tracker;
+        
         public Order()
         {
             //Start tracking dependency for the current instance
@@ -280,7 +282,7 @@ Internally tracker is doing the following things on _StartTracking_:
 The method returns [IDisposable](https://msdn.microsoft.com/en-us/library/system.idisposable) that can be used later to stop the tracking.
 
 #### Property chain dependencies.
-Lets now complicate the example to be able to see a chain dependency in action. Lets move Price and Quantity into the inner object called OrderProperties.
+Lets complicate the example to see chain dependencies in action. We'll move _Price_ and _Quantity_ into the inner object _OrderProperties_.
  ```C#
   public class OrderProperties : INotifyPropertyChanged
     {
@@ -322,7 +324,7 @@ Lets now complicate the example to be able to see a chain dependency in action. 
         }
     }
  ```
-Then we'll finally get the following implementation of Order class:
+And we'll finally get the following implementation of _Order_ class:
  ```C#
     public class Order : INotifyPropertyChanged
     {
@@ -355,14 +357,15 @@ Then we'll finally get the following implementation of Order class:
             }
         }      
         
-        *private static readonly IDependenciesMap<Order> _map = new DependenciesMap<Order>();*
-        private IDisposable _tracker;
+        private static readonly IDependenciesMap<Order> _map = new DependenciesMap<Order>();       
 
         static Order()
         {
             _map.AddDependency(o => o.Cost, o => o.Properties != null ? o.Properties.Price * o.Properties.Quantity : -1, o => o.Properties.Price, o => o.Properties.Quantity);
         }
 
+        private IDisposable _tracker;
+        
         public Order()
         {
             _tracker = _map.StartTracking(this);
@@ -377,7 +380,7 @@ Then we'll finally get the following implementation of Order class:
         }
     }
  ```
-Now the Cost will be automatically updated on _Properties_ instance change as well as on Price and Quantity of actual _Properties_ instance change.
+Now the _Cost_ will automatically be updated on _Price_ or _Quantity_ of current _Properties_ instance change as well as on change of that instance itself.
 
 #### Collection item dependencies.
 It seems that the most difficult dependency for manual support is _collection item dependency_. It's when a property in your view model depends on some collection item properties like when TotalQuantity = Orders.Sum(o => o.Quantity). Manually supporting this dependency is an effortful task. Any of collection changes (inserting, removing, replacing of elements) should be observed and properly processed as well as change of Quantity value of any element in the collection.
