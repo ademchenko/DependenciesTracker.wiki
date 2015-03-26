@@ -186,7 +186,7 @@ We just need to make the only two easy things to start tracking view model depen
 2. Start tracking dependencies for particular instance at appropriate time (usually in constructor).
 
 #### Simple property dependencies
-Lets rewrite our Order class with the dependencies tracker.
+Lets rewrite our Order class with DependenciesTracker.
  ```C#
   public class Order : INotifyPropertyChanged
     {
