@@ -380,7 +380,7 @@ And we'll finally get the following implementation of _Order_ class:
         }
     }
  ```
-Now the _Cost_ will automatically be updated on _Price_ or _Quantity_ of current _Properties_ instance change as well as on change of that instance itself.
+Now the _Cost_ will automatically be updated on change of _Price_ or _Quantity_ of current _Properties_ instance as well as on change of that instance itself.
 
 #### Collection item dependencies.
 It seems that the most difficult dependency for manual support is _collection item dependency_. It's when a property in your view model depends on some collection item properties like when TotalQuantity = Orders.Sum(o => o.Quantity). Manually supporting this dependency is an effortful task. Any of collection changes (inserting, removing, replacing of elements) should be observed and properly processed as well as change of Quantity value of any element in the collection.
