@@ -183,7 +183,7 @@ We just need to make two easy things to start tracking of view model dependent p
 
 1. Define class dependencies.
 
-2. Start tracking dependencies for particular instance at appropriate time (usually in constructor).
+2. Start tracking dependencies for a particular instance at an appropriate time (usually in constructor).
 
 #### Simple property dependencies
 Lets rewrite our Order class with DependenciesTracker.
