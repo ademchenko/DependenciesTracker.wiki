@@ -272,7 +272,7 @@ In our example we've added _"Cost on Price and Quantity"_ dependency using the f
 
 In the second step we've added _StartTracking_ call into the constructor - it means that the tracking of _Cost_ will start at the moment of creating a view model instance. 
 
-Internally tracker is doing the following things on StartTracking:
+Internally tracker is doing the following things on _StartTracking_:
 
 1. Subscribing to all paths defined in map.
 2. Calculating and setting initial value of dependent properties. 
