@@ -227,13 +227,14 @@ Lets rewrite our Order class with DependenciesTracker.
             }
         }
 
-//Define static "dependencies map" which stores class dependencies
+        //Define static "dependencies map" which stores class dependencies
         private static readonly IDependenciesMap<Order> _dependenciesMap = new DependenciesMap<Order>();
 
         static Order()
-        {
-            //Define dependency in a declarative manner
-            _dependenciesMap.AddDependency(o => o.Cost, o => o.Price * o.Quantity, o => o.Price, o => o.Quantity)                    }
+        {            
+           //Define dependency in a declarative manner
+            _dependenciesMap.AddDependency(o => o.Cost, o => o.Price * o.Quantity, o => o.Price, o => o.Quantity)
+        }
 
         public Order()
         {
