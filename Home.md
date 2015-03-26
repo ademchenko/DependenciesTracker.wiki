@@ -277,7 +277,7 @@ Internally tracker is doing the following things on StartTracking:
 1. Subscribing to all paths defined in map.
 2. Calculating and setting initial value of dependent properties. 
 
-The method returns [IDisposable](https://msdn.microsoft.com/en-us/library/system.idisposable)that can be used later to stop the tracking.
+The method returns [IDisposable](https://msdn.microsoft.com/en-us/library/system.idisposable) that can be used later to stop the tracking.
 
 #### Property chain dependencies.
 Lets now complicate the example to be able to see a chain dependency in action. Lets move Price and Quantity into the inner object called OrderProperties.
