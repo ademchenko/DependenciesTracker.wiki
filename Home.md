@@ -186,7 +186,7 @@ We just need to make two easy things to start tracking of view model dependent p
 2. Start tracking dependencies for a particular instance at an appropriate time (usually in constructor).
 
 #### Simple property dependencies
-Lets rewrite our Order class with DependenciesTracker.
+Lets rewrite our Order class with _DependenciesTracker_.
  ```C#
   public class Order : INotifyPropertyChanged
     {
@@ -383,8 +383,8 @@ And we'll finally get the following implementation of _Order_ class:
 Now the _Cost_ will automatically be updated on change of _Price_ or _Quantity_ or of the whole _Properties_ instance.
 
 #### Collection item dependencies.
-It looks like _collection item dependency_ is the most difficult dependency for manual support. It's when a property in your view model depends on some collection item properties like _TotalQuantity = Orders.Sum(o => o.Quantity)_. It's really an effortful task to manually support such dependency. Any of collection changes (inserting, removing, replacing of elements) as well as each individual item Quantity value change should be observed and properly processed.
-Fortunately, Dependencies Tracker supports such kind of dependency. Lets review the following example:
+It looks like _collection item dependency_ is the most difficult dependency for manual support. It's when a property in your view model depends on some collection item properties like _TotalQuantity = Orders.Sum(o => o.Quantity)_. It is really an effortful task to manually support such dependency. Any of collection changes (inserting, removing, replacing of elements) as well as each individual item Quantity value change should be observed and properly processed.
+Fortunately, _DependenciesTracker_ supports such kind of dependency. Lets review the following example:
 ```C#
  public class Invoice : INotifyPropertyChanged
     {
