@@ -429,8 +429,7 @@ Fortunately, _DependenciesTracker_ supports such kind of dependency. Lets review
         }
     }
 ```
-As you can see the approach of adding collection item dependency is the same. You just need to set up the dependent property, its calculator, paths it depends on and start tracking it in view model constructor.
-Only one new construction is added to support path definition syntax - EachElement method. This method is defined in CollectionExtensions class which is located in DependenciesTracking namespace. It is created to support transition from collection to collection item on writing dependency path. In our example dependency path _*i => i.Orders.EachElement().Price*_ means that our property value depends on prices of orders that are in Orders collection. Constructing dependency paths is the only way of using EachElement() therefore its call is not supported in runtime:
+As previously, you need to set up the dependent property, calculator and paths the property depends on. And then just start tracking in an instance constructor. Notice that one new method _EachElement_ has been added to support transition from collection to collection item on writing a dependency path. In our example the dependency path _*i => i.Orders.EachElement().Price*_ means that _TotalCost_ depends on price of each order that is in _Orders_ collection. Constructing dependency paths is the only way of using _EachElement_ therefore it's not allowed to call it in runtime:
 ```C#
  public static class CollectionExtensions
   {
