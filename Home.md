@@ -443,9 +443,14 @@ As previously, you need to set up the dependent property, calculator and paths t
 
 ##### Dependency on some collection aggregate
 
-One of the particular cases of _collection item dependency_ is the dependency on some aggregate value calculated over a collection when no one property of item is used to calculate that aggregate. For example:
+One of the particular cases of _collection item dependency_ is the dependency on some aggregate value calculated over a collection when no one CLR property of item is used to calculate that aggregate. For example:
 
 1. *HasNullValues = Orders.Any(o => o == null);*
 
 2. *EvensCount = Ints.Count(i % 2 == 0)* 
 
+In such cases you need to finish your tracking path with *EachElement* (not just with the collection):
+
+1. *i => i.Orders.EachElement();*
+
+2. *i => i.Ints.EachElement();*
