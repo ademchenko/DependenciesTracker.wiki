@@ -429,7 +429,7 @@ Fortunately, _DependenciesTracker_ supports such kind of dependency. Lets review
         }
     }
 ```
-As previously, you need to set up the dependent property, calculator and paths the property depends on. And then just start tracking in an instance constructor. Notice that one new method _EachElement_ has been added to support transition from collection to collection item on writing dependency paths. In our example the expression _*i => i.Orders.EachElement().Price*_ means that _TotalCost_ depends on price of each order that is in _Orders_ collection. Constructing dependency paths is the only way of using _EachElement_ therefore it's not allowed to call it in runtime:
+As previously, you need to set up the dependent property, calculator and paths the property depends on. And then just start tracking in an instance constructor. Notice that one new method _EachElement_ has been added to support transition from collection to collection item on writing dependency paths. In our example the expression _i => i.Orders.EachElement().Price_ means that _TotalCost_ depends on price of each order that is in _Orders_ collection. Constructing dependency paths is the only way of using _EachElement_ therefore it's not allowed to call that method in runtime:
 ```C#
  public static class CollectionExtensions
   {
@@ -440,3 +440,4 @@ As previously, you need to set up the dependent property, calculator and paths t
     }
   }
 ```
+##### Dependency on some collection aggregate
