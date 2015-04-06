@@ -440,4 +440,10 @@ As previously, you need to set up the dependent property, calculator and paths t
     }
   }
 ```
+
 ##### Dependency on some collection aggregate
+
+One of the particular cases of _collection item dependency_ is the dependency on some aggregate value calculated over a collection when no one property of item is used. For example:
+1. *HasNullValues = Orders.Any(o => o == null);*
+
+2. *EvensCount = Ints.Count(i % 2 == 0)* 
