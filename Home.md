@@ -454,3 +454,25 @@ In such cases you need to finish your tracking path with *EachElement* (not just
 1. *i => i.Orders.EachElement();*
 
 2. *i => i.Ints.EachElement();*
+
+### Competitive solutions
+There are a number of solutions which are also based on automatic dependent property value calculation.
+
+1. An easy (prototype) implementation of attribute-based approach:
+```C#
+[DependentProperty("Price", "Quantity")]
+ public decimal Cost
+        {
+            get { return _cost; }
+            private set
+            {
+                if (value == _cost) return;
+                _cost = value;
+                OnPropertyChanged();
+            }
+        }
+```
+The solution:
+* Based on reflection internally.
+* Needs to derive view model from a special base class.
+* Doesn't support chain and collection dependencies.
