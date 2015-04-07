@@ -458,7 +458,7 @@ In such cases you need to finish your tracking path with *EachElement* (not just
 ### Competitive solutions
 There are a number of solutions which are also based on automatic dependent property value calculation.
 
-1. An easy (prototype) implementation of attribute-based approach:
+1. An easy (prototype) [implementation](http://www.codeproject.com/Articles/375192/WPF-The-calculated-property-dependency-problem) of attribute-based approach:
 ```C#
 [DependentProperty("Price", "Quantity")]
  public decimal Cost
