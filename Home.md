@@ -486,13 +486,13 @@ The solution:
 * Based on assembly rewriting. The result IL will contain raising of Cost property change in Price and Quantity setters.
 * Doesn't support chain and collection dependencies.
 
-3. PostSharp standard NotifyPropertyChanged aspect
+3. [PostSharp standard NotifyPropertyChanged aspect](https://www.postsharp.net/model/inotifypropertychanged).
 ```C#
 [NotifyPropertyChanged]
 public class CustomerViewModel
 {
    public CustomerModel Customer { get; set; }
-   public string FullName {get { return string.Format("{0} {1} ({2})", 
+   public string FullName { get { return string.Format("{0} {1} ({2})", 
                                            Customer.FirstName, Customer.LastName, Customer.Address.City); } }
 }
 
@@ -515,7 +515,7 @@ public class CustomerViewModel
 {
    public CustomerModel Customer { get; set; }
    
-   public string FullName {мget { return FormatFullName(); } }
+   public string FullName { get { return FormatFullName(); } }
    
    public string FormatFullName()
    {
@@ -525,3 +525,6 @@ public class CustomerViewModel
 }
 ```
 Usually it's not a big problem but sometimes it can lead to weird bugs.
+4. [PostSharp Domain Toolkit NotifyPropertyChanged aspect](http://www.postsharp.net/blog/post/The-Definitive-INotifyPropertyChanged).
+* really featured library that can handle many cases
+*
