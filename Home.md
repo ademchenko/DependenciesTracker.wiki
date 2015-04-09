@@ -457,7 +457,7 @@ In such cases you need to finish your tracking path with *EachElement* (not just
 
 ### Competitive solutions
 There are a number of solutions which are also based on automatic dependent property value calculation.
-
+ 
 1. An easy (prototype) [implementation](http://www.codeproject.com/Articles/375192/WPF-The-calculated-property-dependency-problem) of attribute-based approach:
 ```C#
 [DependentProperty("Price", "Quantity")]
@@ -476,7 +476,6 @@ The solution:
 * Based on reflection internally.
 * Needs to derive view model from a special base class.
 * Doesn't support chain and collection dependencies.
-
 2. [NotifyPropertyChangeWeaver](https://github.com/Fody/PropertyChanged) based on [Fody](https://github.com/Fody).
 ```C#
 [DependentProperty("Price", "Quantity")]
@@ -489,3 +488,4 @@ The solution:
 The solution:
 * Based on assembly rewriting. The result IL will contain raising of Cost property change in Price and Quantity setters.
 * Doesn't support chain and collection dependencies.
+
