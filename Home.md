@@ -476,6 +476,7 @@ The solution:
 * Based on reflection internally.
 * Needs to derive view model from a special base class.
 * Doesn't support chain and collection dependencies.
+
 2. [NotifyPropertyChangeWeaver](https://github.com/Fody/PropertyChanged) based on [Fody](https://github.com/Fody).
 ```C#
 [DependentProperty("Price", "Quantity")]
@@ -489,3 +490,21 @@ The solution:
 * Based on assembly rewriting. The result IL will contain raising of Cost property change in Price and Quantity setters.
 * Doesn't support chain and collection dependencies.
 
+3. PostSharp standard NotifyPropertyChanged aspect
+```C#
+[NotifyPropertyChanged]
+public class CustomerViewModel
+{
+   public CustomerModel Customer { get; set; }
+   public string FullName {get { return string.Format("{0} {1} ({2})", 
+                                           Customer.FirstName, Customer.LastName, Customer.Address.City) } }
+}
+
+[NotifyPropertyChanged]
+public class CustomerModel
+{
+   public AddressModel Address { get; set; }
+   public FirstName { get; set; }
+   public LastName { get; set; }
+}
+```
