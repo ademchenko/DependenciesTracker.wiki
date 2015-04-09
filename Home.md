@@ -480,11 +480,7 @@ The solution:
 2. [NotifyPropertyChangeWeaver](https://github.com/Fody/PropertyChanged) based on [Fody](https://github.com/Fody).
 ```C#
 [DependentProperty("Price", "Quantity")]
- public decimal Cost
-        {
-            get;
-            set;            
-        }
+ public decimal Cost { get; set; }
 ```
 The solution:
 * Based on assembly rewriting. The result IL will contain raising of Cost property change in Price and Quantity setters.
@@ -497,7 +493,7 @@ public class CustomerViewModel
 {
    public CustomerModel Customer { get; set; }
    public string FullName {get { return string.Format("{0} {1} ({2})", 
-                                           Customer.FirstName, Customer.LastName, Customer.Address.City) } }
+                                           Customer.FirstName, Customer.LastName, Customer.Address.City); } }
 }
 
 [NotifyPropertyChanged]
@@ -508,3 +504,24 @@ public class CustomerModel
    public LastName { get; set; }
 }
 ```
+The solution:
+* Based on assembly rewriting
+* Supports chain dependencies
+* Doesn't support collection item dependencies
+* Doesn't recognize method dependencies like:
+```C#
+[NotifyPropertyChanged]
+public class CustomerViewModel
+{
+   public CustomerModel Customer { get; set; }
+   
+   public string FullName {мget { return FormatFullName(); } }
+   
+   public string FormatFullName()
+   {
+      return string.Format("{0} {1} ({2})", 
+                 Customer.FirstName, Customer.LastName, Customer.Address.City);
+   }
+}
+```
+Usually it's not a big problem but sometimes it can lead to weird bugs.
