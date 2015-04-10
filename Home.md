@@ -476,7 +476,6 @@ There are a number of solutions which are also based on automatic dependent prop
  * Based on reflection internally.
  * Needs to derive view model from a special base class.
  * Doesn't support chain and collection dependencies.
-
 2. [NotifyPropertyChangeWeaver](https://github.com/Fody/PropertyChanged) based on [Fody](https://github.com/Fody).
 ```C#
 [DependentProperty("Price", "Quantity")]
