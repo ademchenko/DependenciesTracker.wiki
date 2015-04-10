@@ -533,4 +533,4 @@ There are a number of solutions which are also based on automatic dependent prop
  * Based on assembly rewriting.
  * Handles dependencies on fields and methods (of the same class) as well as on properties.
  * Supports chain dependencies.
- * Emits compile time errors when encounter unsupported code construct (like dependency on other class method).
+ * Emits compile time errors when encounters unsupported code construct (like dependency on other class method).
