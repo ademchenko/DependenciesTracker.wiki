@@ -460,7 +460,7 @@ There are a number of solutions which are also based on automatic dependent prop
  
 1. An easy (prototype) [implementation](http://www.codeproject.com/Articles/375192/WPF-The-calculated-property-dependency-problem) of attribute-based approach:
  ```C#
-[DependentProperty("Price", "Quantity")]
+ [DependentProperty("Price", "Quantity")]
  public decimal Cost
         {
             get { return _cost; }
