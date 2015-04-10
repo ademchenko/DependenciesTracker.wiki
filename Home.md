@@ -510,6 +510,7 @@ There are a number of solutions which are also based on automatic dependent prop
  * Supports chain dependencies.
  * Doesn't support collection item dependencies.
  * Doesn't recognize method dependencies like:
+   
  ```C#
  [NotifyPropertyChanged]
  public class CustomerViewModel
@@ -525,11 +526,11 @@ There are a number of solutions which are also based on automatic dependent prop
    }
  }
  ```
-  Usually it's not a big problem but sometimes it can lead to weird bugs.
+  Usually it's not a big problem but sometimes can lead to weird bugs.
 
 4. [PostSharp Domain Toolkit NotifyPropertyChanged aspect](http://www.postsharp.net/blog/post/The-Definitive-INotifyPropertyChanged).
-* Really featured library that can handle many cases.
-* Based on assembly rewriting.
-* Handles dependencies on fields and methods (of the same class) as well as on properties.
-* Supports chain dependencies.
-* Emits compile time errors when encounter unsupported code construct (like dependency on other class method).
+ * Really featured library that can handle many cases.
+ * Based on assembly rewriting.
+ * Handles dependencies on fields and methods (of the same class) as well as on properties.
+ * Supports chain dependencies.
+ * Emits compile time errors when encounter unsupported code construct (like dependency on other class method).
