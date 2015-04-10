@@ -479,41 +479,41 @@ There are a number of solutions which are also based on automatic dependent prop
   * Doesn't support chain and collection dependencies.
  
 2. [NotifyPropertyChangeWeaver](https://github.com/Fody/PropertyChanged) based on [Fody](https://github.com/Fody).
-```C#
-[DependentProperty("Price", "Quantity")]
- public decimal Cost { get; set; }
-```
-The solution:
-* Based on assembly rewriting. The result IL will contain raising of Cost property change in Price and Quantity setters.
-* Doesn't support chain and collection dependencies.
+  ```C#
+  [DependsOn("Price", "Quantity")]
+  public decimal Cost { get; set; }
+  ```
+ The solution:
+ * Based on assembly rewriting. The result IL will contain raising of Cost property change in Price and Quantity   setters.
+ * Doesn't support chain and collection dependencies.
 
 3. [PostSharp standard NotifyPropertyChanged aspect](https://www.postsharp.net/model/inotifypropertychanged).
-```C#
-[NotifyPropertyChanged]
-public class CustomerViewModel
-{
-   public CustomerModel Customer { get; set; }
-   public string FullName { get { return string.Format("{0} {1} ({2})", 
+  ```C#
+  [NotifyPropertyChanged]
+  public class CustomerViewModel
+  {
+     public CustomerModel Customer { get; set; }
+     public string FullName { get { return string.Format("{0} {1} ({2})", 
                                            Customer.FirstName, Customer.LastName, Customer.Address.City); } }
-}
+  }
 
-[NotifyPropertyChanged]
-public class CustomerModel
-{
-   public AddressModel Address { get; set; }
-   public FirstName { get; set; }
-   public LastName { get; set; }
-}
-```
-The solution:
-* Based on assembly rewriting.
-* Supports chain dependencies.
-* Doesn't support collection item dependencies.
-* Doesn't recognize method dependencies like:
-```C#
-[NotifyPropertyChanged]
-public class CustomerViewModel
-{
+  [NotifyPropertyChanged]
+  public class CustomerModel
+  {
+     public AddressModel Address { get; set; }
+     public FirstName { get; set; }
+     public LastName { get; set; }
+  }
+  ```
+ The solution:
+ * Based on assembly rewriting.
+ * Supports chain dependencies.
+ * Doesn't support collection item dependencies.
+ * Doesn't recognize method dependencies like:
+ ```C#
+ [NotifyPropertyChanged]
+ public class CustomerViewModel
+ {
    public CustomerModel Customer { get; set; }
    
    public string FullName { get { return FormatFullName(); } }
@@ -523,9 +523,9 @@ public class CustomerViewModel
       return string.Format("{0} {1} ({2})", 
                  Customer.FirstName, Customer.LastName, Customer.Address.City);
    }
-}
-```
-Usually it's not a big problem but sometimes it can lead to weird bugs.
+ }
+ ```
+  Usually it's not a big problem but sometimes it can lead to weird bugs.
 
 4. [PostSharp Domain Toolkit NotifyPropertyChanged aspect](http://www.postsharp.net/blog/post/The-Definitive-INotifyPropertyChanged).
 * Really featured library that can handle many cases.
