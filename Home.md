@@ -456,7 +456,7 @@ In such cases you need to finish your tracking path with *EachElement* (not just
 2. *i => i.Ints.EachElement();*
 
 ### Competitive solutions
-There are a number of solutions which are also based on automatic dependent property value calculation.
+There are a number of solutions which are also based on automatic dependent property values calculation.
  
 1. An easy (prototype) [implementation](http://www.codeproject.com/Articles/375192/WPF-The-calculated-property-dependency-problem) of attribute-based approach:
  
