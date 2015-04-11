@@ -534,3 +534,4 @@ There are a number of solutions which are also based on automatic dependent prop
  * Handles dependencies on fields and methods (of the same class) as well as on properties.
  * Supports chain dependencies.
  * Emits compile time errors when encounters unsupported code constructs (like dependency on other class method).
+ * Doesn't support collection item dependencies.
