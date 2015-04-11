@@ -535,3 +535,53 @@ There are a number of solutions which are also based on automatic dependent prop
  * Supports chain dependencies.
  * Emits compile time errors when encounters unsupported code constructs (like dependency on other class method).
  * Doesn't support collection item dependencies.
+
+5. [Knockout Style observables](http://danielvaughan.org/post/Knockout-Style-Observables-in-XAML.aspx) (prototype)
+ * Based on property wrappers.
+ * Doesn't support chain and collection item dependencies.
+ * Has verbose syntax:
+ ```C#
+ class ViewModel
+ {
+     readonly ObservableValue<string> firstName = new ObservableValue<string>("Alan");
+
+     public ObservableValue<string> FirstName
+     {
+         get
+         {
+             return firstName;
+         }
+     }
+
+    readonly ObservableValue<string> lastName = new ObservableValue<string>("Turing");
+
+    public ObservableValue<string> LastName
+    {
+        get
+        {
+            return lastName;
+        }
+    }
+
+    readonly ComputedValue<string> fullName;
+
+    public ComputedValue<string> FullName
+    {
+        get
+        {
+            return fullName;
+        }
+    }
+
+    public MainWindowViewModel()
+    {
+        fullName = new ComputedValue<string>(() => FirstName.Value + " " + ToUpper(LastName.Value));
+    }
+
+    string ToUpper(string s)
+    {
+        return s.ToUpper();
+    }
+ }
+ ```
+ 
