@@ -586,8 +586,8 @@ There are a number of solutions which are also based on automatic dependent prop
  ```
 5. [Automatic dependencies resolver](http://www.pochet.net/blog/2010/07/02/inotifypropertychanged-automatic-dependent-property-and-nested-object-support/) based on the kind of "call stack handling" implementation.
  * Supports simple dependencies.
- * Supports chain dependencies (but implementation is not very good: it just raises change event for the whole inner object when encounters one of its property change).
- * Needs to derive from special class and wrap getter and setter code with special constructs:
+ * Supports chain dependencies (but implementation is not very good: it just raises change event for the whole inner object when encounters one of its property changes).
+ * Needs to derive from a special class and wrap getter and setter code with special constructs:
  ```C#
  public class Person : BindableObjectBase3
  {
