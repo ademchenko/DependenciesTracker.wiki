@@ -584,4 +584,63 @@ There are a number of solutions which are also based on automatic dependent prop
     }
  }
  ```
+5. [Automatic dependencies resolver](http://www.surroundedbybraces.com/handling-inotifypropertychanged-for-dependant-properties/) based on the kind of "call stack handling" implementation.
+ * Supports simple dependencies.
+ * Supports chain dependencies (but implementation is not very good: it just raises change event for the whole inner object when encounters one of its property change).
+ * Needs to derive from special class and wrap getter and setter code with special constructs:
+ ```C#
+ public class Person : BindableObjectBase3
+ {
+     private string firstName;
+     private string lastName;
+ 
+     public Person(string firstName, string lastName)
+     {
+         this.FirstName = firstName;
+         this.LastName = lastName;
+     }
+ 
+     public string FirstName
+     {
+         get
+         {
+             using (this.GetPropertyTracker(() => this.FirstName))
+             {
+                 return this.firstName;
+             }
+         }
+         set
+         {
+                this.SetValue(ref this.firstName, value, () => this.FirstName);
+         }
+     }
+ 
+     public string LastName
+     {
+         get
+         {
+             using (this.GetPropertyTracker(() => this.LastName))
+             {
+                  return this.lastName;
+             }
+         }
+         set
+         {
+             this.SetValue(ref this.lastName, value, () => this.LastName);
+         }
+    }
+ 
+    public string FullName
+    {
+        get
+        {
+            using (this.GetPropertyTracker(() => this.FullName))
+            {
+                return this.FirstName + " " + this.LastName;
+            }
+        }
+    }
+ }
+ ```
+
  
