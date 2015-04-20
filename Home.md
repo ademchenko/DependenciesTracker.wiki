@@ -529,7 +529,7 @@ There are a number of solutions which are also based on automatic dependent prop
   Usually it's not a big problem but sometimes can lead to weird bugs.
 
 4. [PostSharp Domain Toolkit NotifyPropertyChanged aspect](http://www.postsharp.net/blog/post/The-Definitive-INotifyPropertyChanged).
- * Really featured library that can handle many cases.
+ * Really featured library that is able to handle many cases.
  * Based on assembly rewriting.
  * Handles dependencies on fields and methods (of the same class) as well as on properties.
  * Supports chain dependencies.
