@@ -282,7 +282,7 @@ Internally tracker is doing the following things on _StartTracking_:
 The method returns [IDisposable](https://msdn.microsoft.com/en-us/library/system.idisposable) that can be used later to stop the tracking.
 
 #### Property chain dependencies.
-Lets complicate the example to see the chain dependencies in action. We'll move _Price_ and _Quantity_ into an inner object _OrderProperties_.
+Lets complicate the example to see the chain dependencies in action. We'll move _Price_ and _Quantity_ into an inner object _OrderProperties_:
  ```C#
   public class OrderProperties : INotifyPropertyChanged
     {
