@@ -384,7 +384,7 @@ Now the _Cost_ will automatically be updated on change of _Price_ or _Quantity_ 
 
 #### Collection item dependencies.
 It looks like _collection item dependency_ is the most difficult dependency for manual support. It's when a property in your view model depends on some collection item properties like _TotalQuantity = Orders.Sum(o => o.Quantity)_. It is really an effortful task to manually support such dependency. Any of collection changes (inserting, removing, replacing of elements) as well as each individual item Quantity value change should be observed and properly processed.
-Fortunately, _DependenciesTracker_ supports such kind of dependency. Lets review the following example:
+Fortunately, _DependenciesTracker_ supports such kind of dependency as well. Lets review the following example:
 ```C#
  public class Invoice : INotifyPropertyChanged
     {
